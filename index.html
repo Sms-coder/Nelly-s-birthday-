@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Nelly 💜</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial, sans-serif;
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* INTRO */
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+animation:fadeIntro 3s ease forwards;
+animation-delay:2.5s;
+}
+
+#intro h1{
+font-size:55px;
+color:#c084fc;
+animation:floatTitle 2.5s ease-in-out infinite;
+}
+
+@keyframes floatTitle{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+@keyframes fadeIntro{
+to{opacity:0;visibility:hidden;}
+}
+
+/* LOGIN */
+#gate{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:black;
+}
+
+input{
+padding:12px;
+width:250px;
+border:none;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+background:#a855f7;
+color:white;
+cursor:pointer;
+font-weight:bold;
+margin:5px;
+}
+
+/* CONTENT */
+#content{
+display:none;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h1{
+font-size:42px;
+color:#f3e8ff;
+animation:floatTitle 3s ease-in-out infinite;
+}
+
+.photo img{
+width:240px;
+height:240px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid #c084fc;
+margin-top:20px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:30px;
+margin:20px auto;
+max-width:850px;
+border-radius:20px;
+text-align:center;
+}
+
+/* LETTER BOX */
+#hiddenText{
+display:none;
+height:380px;
+overflow:hidden;
+position:relative;
+margin-top:25px;
+background:rgba(0,0,0,0.75);
+padding:25px;
+border-radius:20px;
+}
+
+/* SCROLL ANIMATION */
+.scroll-text{
+position:absolute;
+width:100%;
+animation:scrollCinema 45s linear infinite;
+animation-play-state: paused;
+}
+
+@keyframes scrollCinema{
+0%{transform:translateY(100%);}
+100%{transform:translateY(-130%);}
+}
+
+.scroll-text p{
+margin-bottom:18px;
+line-height:2;
+text-align:justify;
+}
+
+/* MUSIC */
+#musicQR{
+display:none;
+margin-top:25px;
+}
+
+/* WHATSAPP */
+#whatsapp{
+text-align:center;
+margin-top:35px;
+}
+
+#whatsapp a{
+padding:14px 25px;
+background:#25D366;
+color:white;
+border-radius:30px;
+text-decoration:none;
+display:inline-block;
+font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:40px 20px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="song.mp3/Justin Bieber - EVERYTHING HALLELUJAH (Audio).mp3" type="audio/mp3">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+<h1>For Nelly 💜</h1>
+</div>
+
+<!-- LOGIN -->
+<div id="gate">
+
+<h2>🔐 Private Access</h2>
+
+<input type="password" id="pwd" placeholder="Enter password">
+<button onclick="check()">Enter</button>
+
+<p id="error" style="color:#fca5a5;margin-top:10px;"></p>
+
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+
+<div class="hero">
+<h1>Kavira Kahekwa Nelly 💜</h1>
+
+<div class="photo">
+<img src="images/nelly.jpeg">
+</div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+
+<h2>💌 A Hidden Message</h2>
+
+<button onclick="reveal()">💜 Open letter</button>
+
+<div style="margin-top:15px;">
+<button onclick="startLetter()">▶ Start</button>
+<button onclick="toggleScroll()">⏸ Pause</button>
+<button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+<!-- LETTER -->
+<div id="hiddenText">
+
+<div class="scroll-text" id="scrollText">
+
+<p><b>Par où commencer…</b></p>
+
+<p>Parfois, Dieu met sur nos chemins des personnes qu’on ne s’attendait pas à rencontrer.</p>
+
+<p>Sans prévenir, tu es devenue bien plus qu’une connaissance… une sœur, une confidente.</p>
+
+<p>Ta façon d’être inspire chaque jour, sans même parler fort.</p>
+
+<p>Tu es une force silencieuse, une leader naturelle, une lumière.</p>
+
+<p>Je glorifie Dieu de t’avoir mise sur mon chemin.</p>
+
+<p>Et peu importe la vie, ce lien restera.</p>
+
+<p>💜 Merci d’exister.</p>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<div id="musicQR">
+<h3 style="margin-top:25px;">🎵 A song for you</h3>
+</div>
+
+</div>
+
+<!-- WHATSAPP -->
+<div id="whatsapp">
+<a id="wa">📲 Share on WhatsApp</a>
+</div>
+
+<footer>
+Made with love by S_maker 💜
+</footer>
+
+</div>
+
+<script>
+
+/* LOGIN */
+function check(){
+let pwd=document.getElementById("pwd").value;
+
+if(pwd==="17/05"){
+document.getElementById("gate").style.display="none";
+document.getElementById("content").style.display="block";
+}else{
+document.getElementById("error").innerText="Wrong password ❌";
+}
+}
+
+/* REVEAL */
+function reveal(){
+document.getElementById("hiddenText").style.display="block";
+document.getElementById("musicQR").style.display="block";
+}
+
+/* CONTROLS */
+let scrolling=false;
+let musicPlaying=false;
+
+function startLetter(){
+let el=document.getElementById("scrollText");
+el.style.animation="scrollCinema 45s linear infinite";
+el.style.animationPlayState="running";
+
+document.getElementById("music").play();
+
+scrolling=true;
+musicPlaying=true;
+}
+
+function toggleScroll(){
+let el=document.getElementById("scrollText");
+
+if(scrolling){
+el.style.animationPlayState="paused";
+scrolling=false;
+}else{
+el.style.animationPlayState="running";
+scrolling=true;
+}
+}
+
+function toggleMusic(){
+let m=document.getElementById("music");
+
+if(musicPlaying){
+m.pause();
+musicPlaying=false;
+}else{
+m.play();
+musicPlaying=true;
+}
+}
+
+/* WHATSAPP */
+document.getElementById("wa").href=
+"https://wa.me/?text="+
+encodeURIComponent("💜 A cinematic letter for Nelly: "+window.location.href);
+
+</script>
+
+</body>
+</html>
